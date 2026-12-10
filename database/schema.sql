@@ -1,0 +1,4 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE IF NOT EXISTS assets (asset_id INTEGER PRIMARY KEY AUTOINCREMENT, hostname TEXT NOT NULL, ip_address TEXT, asset_type TEXT, operating_system TEXT, owner TEXT, status TEXT NOT NULL DEFAULT 'Active', date_added TEXT DEFAULT CURRENT_DATE);
+CREATE TABLE IF NOT EXISTS vulnerabilities (vulnerability_id INTEGER PRIMARY KEY AUTOINCREMENT, asset_id INTEGER NOT NULL, title TEXT NOT NULL, severity TEXT NOT NULL, description TEXT, status TEXT NOT NULL DEFAULT 'Open', discovered_date TEXT DEFAULT CURRENT_DATE, FOREIGN KEY(asset_id) REFERENCES assets(asset_id) ON DELETE CASCADE);
+CREATE TABLE IF NOT EXISTS test_logs (log_id INTEGER PRIMARY KEY AUTOINCREMENT, asset_id INTEGER NOT NULL, activity TEXT NOT NULL, notes TEXT, test_date TEXT DEFAULT CURRENT_DATE, FOREIGN KEY(asset_id) REFERENCES assets(asset_id) ON DELETE CASCADE);
